@@ -55,7 +55,7 @@ function App() {
 
       setMessage("File uploaded successfully!");
 
-      console.log("S3 Object Key:", data.key);
+      console.log("S3 Object Key:", data.uniqueKey);
 
     } catch (error) {
       console.error("Upload error:", error);
