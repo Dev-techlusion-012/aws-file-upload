@@ -163,3 +163,27 @@ If the upload isn't working as expected, here are a few common issues to check:
 | CORS error in the browser console | Check the CORS settings in both API Gateway and the S3 bucket. Make sure your frontend origin is allowed. |
 | `S3 upload failed` | The presigned URL may have expired, or the `Content-Type` sent with the upload may not match the one used to generate the URL. |
 
+
+
+
+
+
+# Assignment 2
+
+Integrated AWS services API Gateway, lambda function , dynamoDB , s3 bucket and React.js as frontend
+
+1) User upload file from frontend
+--> First when user click on upload file then POST request will send using API Gateway URL.
+--> React will get image from user.
+
+2) After presigned URL
+--> Save file metadata in DynamoDB
+--> upload image to s3 using presigned URL
+
+For lambda function 
+--> It uses lambda as :
+--> 1) First lambda will generate URL to uload image to S3.
+      --> It will update dynamoDB table 
+    2) Second lambda will triggered by s3 as upload complete
+      --> Lambda will update dynamoDB table
+
